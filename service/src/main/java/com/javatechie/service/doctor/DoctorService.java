@@ -5,8 +5,8 @@ import com.javatechie.mailservice.EmailService;
 import com.javatechie.model.doctor.Doctor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import jakarta.annotation.PostConstruct;
 
-import javax.annotation.PostConstruct;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -16,18 +16,19 @@ public class DoctorService {
 
     @Autowired
     private DoctorRepository repository;
+
     @Autowired
     private EmailService service;
 
     @PostConstruct
-    public void initDoctor(){
-        repository.saveAll(Stream.of
-                (new Doctor(101,"John","Cardiac"),
-                        new Doctor(102,"peter","eye"))
+    public void initDoctor() {
+        repository.saveAll(Stream.of(
+                        new Doctor(101, "John", "Cardiac"),
+                        new Doctor(102, "Peter", "Eye"))
                 .collect(Collectors.toList()));
     }
 
-    public List<Doctor> getDoctors(){
+    public List<Doctor> getDoctors() {
         service.sendEMail();
         return repository.findAll();
     }
